@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" id="metaThemeColor" content="#000000">
   <meta name="description" content="FlowType — минималистичный тренажёр слепой печати.">
   <title>FlowType — Typing Test</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Lexend+Deca:wght@400;500;600&family=Roboto+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Fira+Code:wght@400;500;600&display=swap"
     rel="stylesheet"
   >
-
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <div class="page">
 
-    <!-- ШАПКА -->
     <header class="header">
       <a href="#" class="logo" id="logo" aria-label="FlowType — главная">
         <span>FlowType</span>
@@ -39,6 +36,17 @@
         </button>
 
         <button
+          class="nav nav-reviews"
+          id="btnReviews"
+          type="button"
+          title="Отзывы"
+          aria-label="Отзывы"
+        >
+          <span aria-hidden="true">★</span>
+          <span id="reviewsBadge" class="nav-badge" hidden>0</span>
+        </button>
+
+        <button
           class="nav"
           id="btnSettings"
           type="button"
@@ -50,32 +58,16 @@
       </nav>
     </header>
 
-
-    <!-- ПАНЕЛЬ НАСТРОЕК ТЕСТА -->
     <section class="config" id="config" aria-label="Настройки теста">
-
       <div class="group" id="gExtra" aria-label="Дополнительные параметры">
-        <button type="button" data-x="punct" aria-pressed="false">
-          @ знаки
-        </button>
-
-        <button type="button" data-x="nums" aria-pressed="false">
-          # числа
-        </button>
+        <button type="button" data-x="punct" aria-pressed="false">@ знаки</button>
+        <button type="button" data-x="nums" aria-pressed="false"># числа</button>
       </div>
 
       <div class="group" id="gMode" aria-label="Режим теста">
-        <button type="button" data-mode="time" aria-pressed="true">
-          ◷ время
-        </button>
-
-        <button type="button" data-mode="words" aria-pressed="false">
-          A слова
-        </button>
-
-        <button type="button" data-mode="quote" aria-pressed="false">
-          ❝ цитата
-        </button>
+        <button type="button" data-mode="time" aria-pressed="true">◷ время</button>
+        <button type="button" data-mode="words" aria-pressed="false">A слова</button>
+        <button type="button" data-mode="quote" aria-pressed="false">❝ цитата</button>
       </div>
 
       <div class="group" id="gValue" aria-label="Длительность или количество">
@@ -85,20 +77,11 @@
         <button type="button" data-v="60">60</button>
         <button type="button" data-v="120">120</button>
       </div>
-
     </section>
 
-
-    <!-- ОСНОВНОЙ ЭКРАН ПЕЧАТИ -->
     <main id="testView">
-
       <div class="test-toolbar">
-        <button
-          class="lang"
-          id="langBtn"
-          type="button"
-          title="Сменить язык"
-        >
+        <button class="lang" id="langBtn" type="button" title="Сменить язык">
           <span aria-hidden="true">◎</span>
           <span id="langName">Русский</span>
         </button>
@@ -106,22 +89,18 @@
         <div id="live" class="live-stats" aria-live="polite"></div>
       </div>
 
-      <section
-        id="wordsWrap"
-        class="words-wrap"
-        aria-label="Текст для печати"
-      >
+      <section id="wordsWrap" class="words-wrap" aria-label="Текст для печати">
         <div id="words" class="words">
           <div id="caret" class="caret"></div>
         </div>
       </section>
 
-      <!-- Скрытое поле для мобильной клавиатуры -->
       <textarea
         id="inputField"
         class="input-field"
         autocomplete="off"
         autocapitalize="off"
+        autocorrect="off"
         spellcheck="false"
         aria-label="Ввод текста для теста"
         tabindex="-1"
@@ -142,23 +121,18 @@
       <div class="hints">
         <div>
           <kbd>tab</kbd>
-          <span id="h1">перезапуск</span>
+          <span id="h1">— перезапуск</span>
         </div>
 
         <div>
           <kbd>esc</kbd>
-          <span id="h2">настройки</span>
+          <span id="h2">— настройки</span>
         </div>
       </div>
-
     </main>
 
-
-    <!-- ЭКРАН РЕЗУЛЬТАТОВ -->
     <main id="resultView" hidden>
-
       <section class="res">
-
         <div class="big">
           <div class="result-item">
             <span class="lbl">wpm</span>
@@ -173,29 +147,25 @@
 
         <div class="chart-container">
           <div class="chart-heading">
-            <span>Скорость печати</span>
+            <span id="tChartTitle">Скорость печати</span>
             <span class="chart-unit">WPM</span>
           </div>
 
           <svg
             id="chart"
-            viewBox="0 0 500 160"
-            preserveAspectRatio="none"
+            class="result-chart"
+            viewBox="0 0 1000 220"
+            preserveAspectRatio="xMidYMid meet"
             role="img"
             aria-label="График скорости печати во время теста"
-          >
-            <text x="250" y="80" text-anchor="middle">
-              Результаты появятся после теста
-            </text>
-          </svg>
+          ></svg>
         </div>
-
       </section>
 
       <div class="meta" id="rMeta"></div>
 
       <section class="history-section">
-        <h2 class="section-title">История результатов</h2>
+        <h2 class="section-title" id="tHistoryTitle">История результатов</h2>
         <ul id="historyList" class="history-list"></ul>
       </section>
 
@@ -209,50 +179,142 @@
           ↻
         </button>
 
-        <button
-          class="link"
-          id="btnClear"
-          type="button"
-        >
+        <button class="nav-pill" id="btnReviewFromResult" type="button">
+          ★ оставить отзыв
+        </button>
+
+        <button class="link" id="btnClear" type="button">
           очистить историю
         </button>
       </div>
-
     </main>
 
+    <main id="reviewsView" hidden>
+      <section class="reviews-head">
+        <div class="reviews-title-wrap">
+          <h1 class="reviews-title" id="tReviewsTitle">Отзывы о FlowType</h1>
+          <p class="reviews-sub" id="tReviewsSub">Реальные отзывы пользователей из GitHub Discussions</p>
+        </div>
 
-    <!-- ПОДВАЛ -->
+        <div class="reviews-summary">
+          <div class="summary-stat">
+            <span class="summary-val" id="reviewsAvg">—</span>
+            <span class="summary-lbl" id="tAvgRating">рейтинг</span>
+          </div>
+
+          <div class="summary-stat">
+            <span class="summary-val" id="reviewsCount">0</span>
+            <span class="summary-lbl" id="tTotalReviews">отзывов</span>
+          </div>
+
+          <button class="btn-icon" id="btnRefreshReviews" type="button" title="Обновить отзывы с GitHub">
+            ↻
+          </button>
+
+          <a
+            class="btn-link"
+            id="githubDiscussionsLink"
+            href="https://github.com/obfscodeee/flowtype.github.io/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="reviews-layout">
+        <div class="review-composer" id="reviewComposer">
+          <h2 class="composer-title" id="tWriteReview">Написать отзыв</h2>
+
+          <div class="rating-row">
+            <span id="tYourRating">Оценка</span>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Оценка от 1 до 5">
+              <button type="button" class="star-btn active" data-star="1" aria-label="1">★</button>
+              <button type="button" class="star-btn active" data-star="2" aria-label="2">★</button>
+              <button type="button" class="star-btn active" data-star="3" aria-label="3">★</button>
+              <button type="button" class="star-btn active" data-star="4" aria-label="4">★</button>
+              <button type="button" class="star-btn active" data-star="5" aria-label="5">★</button>
+            </div>
+          </div>
+
+          <label class="attach-row" id="attachRow">
+            <input type="checkbox" id="attachResult">
+            <span id="attachLabel">Прикрепить последний результат</span>
+          </label>
+
+          <textarea
+            id="reviewText"
+            class="review-textarea"
+            rows="4"
+            maxlength="1000"
+            placeholder="Поделитесь впечатлением о тренажёре..."
+          ></textarea>
+
+          <div class="composer-foot">
+            <span id="reviewCharCount" class="char-count">0 / 1000</span>
+          </div>
+
+          <div class="composer-actions">
+            <button type="button" class="btn btn-primary" id="btnSubmitReview">
+              Опубликовать в Discussions
+            </button>
+            <button type="button" class="btn btn-secondary" id="btnSubmitIssue">
+              Через GitHub Issue
+            </button>
+          </div>
+
+          <p class="composer-hint" id="tReviewHint">
+            Текст скопируется в буфер и откроется GitHub — отзыв сохранится под вашим профилем.
+          </p>
+
+          <div id="giscusWrap" class="giscus-wrap" hidden>
+            <div class="giscus-divider">
+              <span id="tGiscusTitle">Или оставьте комментарий прямо здесь</span>
+            </div>
+            <div id="giscusContainer" class="giscus"></div>
+          </div>
+        </div>
+
+        <div class="reviews-feed">
+          <div class="reviews-toolbar">
+            <div class="seg" id="reviewFilters">
+              <button type="button" class="active" data-rfilter="all" id="rfAll">Все</button>
+              <button type="button" data-rfilter="5" id="rfFive">5 ★</button>
+              <button type="button" data-rfilter="wpm" id="rfWpm">С WPM</button>
+            </div>
+            <span id="reviewsSource" class="reviews-source"></span>
+          </div>
+
+          <div id="reviewsList" class="reviews-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div class="row reviews-actions">
+        <button class="nav-pill" id="btnBackToTest" type="button">
+          ← вернуться к печати
+        </button>
+      </div>
+    </main>
+
     <footer class="footer">
-
       <div class="fl">
-        <button class="nav" id="fHist" type="button">
-          история
-        </button>
-
-        <button class="nav" id="fSet" type="button">
-          настройки
-        </button>
+        <button class="nav" id="fTest" type="button">тест</button>
+        <button class="nav" id="fHist" type="button">история</button>
+        <button class="nav" id="fReviews" type="button">отзывы</button>
+        <button class="nav" id="fSet" type="button">настройки</button>
       </div>
 
       <div class="fr">
-        <button
-          class="nav"
-          id="fTheme"
-          type="button"
-          title="Сменить тему"
-        >
+        <button class="nav" id="fTheme" type="button" title="Сменить тему">
           ◐ тема
         </button>
-
-        <span class="version">v1.0</span>
+        <span class="version">v1.1</span>
       </div>
-
     </footer>
 
   </div>
 
-
-  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
   <div
     class="modal"
     id="settings"
@@ -262,10 +324,8 @@
     aria-labelledby="tSettings"
   >
     <div class="panel">
-
       <div class="panel-header">
         <h2 id="tSettings">Настройки</h2>
-
         <button
           id="btnClose"
           class="modal-close"
@@ -276,31 +336,17 @@
         </button>
       </div>
 
-
-      <!-- ТЕМА -->
-      <label class="setting-row">
+      <div class="setting-row">
         <span id="tTheme">Тема</span>
-
         <div class="seg" id="themeSwitch">
-          <button type="button" data-theme="light">
-            Светлая
-          </button>
-
-          <button type="button" data-theme="shadow" class="active">
-            Тёмная
-          </button>
-
-          <button type="button" data-theme="ocean">
-            Океан
-          </button>
+          <button type="button" data-theme="light">Светлая</button>
+          <button type="button" data-theme="shadow" class="active">Тёмная</button>
+          <button type="button" data-theme="ocean">Океан</button>
         </div>
-      </label>
+      </div>
 
-
-      <!-- ШРИФТ -->
       <label class="setting-row" for="fontSelect">
         <span id="tFont">Шрифт</span>
-
         <select id="fontSelect">
           <option value="'Comfortaa'">Comfortaa</option>
           <option value="'Roboto Mono'">Roboto Mono</option>
@@ -310,32 +356,32 @@
         </select>
       </label>
 
-
-      <!-- ЗВУК ПЕЧАТИ -->
       <label class="setting-row" for="soundSelect">
         <span id="tSound">Звук ввода</span>
-
         <select id="soundSelect">
           <option value="off">Выключен</option>
           <option value="lofi">Lo-Fi Soft Tap</option>
+          <option value="thock">Mechanical Thock</option>
+          <option value="cherry">Cherry MX Blue</option>
+          <option value="cream">Creamy Linear</option>
+          <option value="topre">Topre Dome</option>
           <option value="wood">Wooden Block</option>
           <option value="click">Mechanical Click</option>
-          <option value="retro">Retro Arcade</option>
           <option value="typewriter">Typewriter</option>
+          <option value="piano">Pentatonic Piano</option>
+          <option value="marimba">Marimba</option>
+          <option value="rain">Raindrop</option>
           <option value="bubble">Bubble</option>
           <option value="soft">Soft Keyboard</option>
           <option value="pop">Pop</option>
-          <option value="beep">Digital Beep</option>
-          <option value="marimba">Marimba</option>
           <option value="glass">Glass Tap</option>
+          <option value="retro">Retro Arcade</option>
+          <option value="beep">Digital Beep</option>
         </select>
       </label>
 
-
-      <!-- ЗВУК ОШИБОК -->
       <label class="setting-row" for="soundErrSelect">
         <span id="tSoundErr">Звук ошибок</span>
-
         <select id="soundErrSelect">
           <option value="off">Выключен</option>
           <option value="thump">Lo-Fi Thump</option>
@@ -344,26 +390,19 @@
           <option value="double">Double Beep</option>
           <option value="low">Low Tone</option>
           <option value="wood">Wood Knock</option>
+          <option value="buzz">Soft Buzz</option>
+          <option value="clang">Metallic Miss</option>
+          <option value="glitch">Digital Glitch</option>
         </select>
       </label>
-
 
       <button class="btn" id="btnCloseBottom" type="button">
         Готово
       </button>
-
     </div>
   </div>
 
-
-  <!-- УВЕДОМЛЕНИЯ -->
-  <div
-    id="toast"
-    class="toast"
-    role="status"
-    aria-live="polite"
-    hidden
-  ></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
